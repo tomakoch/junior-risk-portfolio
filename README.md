@@ -1,2 +1,27 @@
-# junior-risk-portfolio
-Credit portfolio risk and randomized credit pricing analysis
+# Портфолио junior риск-аналитика
+
+| Проект | Результат |
+|---|---|
+| [Кредитный портфель SBA](01-credit/credit.ipynb) | 69 521 кредит. ROC-AUC 0,600 и Gini 0,201 на временном тесте. Brier у исторической константы ниже, чем у логистической модели. Калибровочная поправка ухудшила Brier на поздних выдачах. |
+| [Эксперимент Karlan & Zinman](03-karlan-zinman/README.md) | 53 178 предложений по ставке не выше стандартной. +1 п. п. месячной ставки снизил конверсию в заявку на 0,267 п. п. (95% ДИ от −0,354 до −0,181 п. п.). |
+
+## Запуск
+
+Выполните из корня репозитория в Python 3.12:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m jupyter nbconvert --to notebook --execute 01-credit/credit.ipynb --inplace
+```
+
+Выдержка SBA включена. Ноутбук проверяет SHA-256, использует SQLite и фиксирует seed 42. [Каталог SBA 7(a) & 504 FOIA и словарь полей](https://data.sba.gov/dataset/7a-504-foia) обозначают источник как U.S. Government Works. Выдержка содержит поля одобрений SBA 7(a) за фискальные 2010–2019 годы, срез на 30.09.2026, невозобновляемые кредиты в строительстве, производстве, транспорте и складировании. Цель — зарегистрированное списание за 24 календарных месяца с первой выдачи. История дней просрочки отсутствует. EL и NPV относятся к условной сделке с заданными LGD, EAD и фондированием.
+
+Для второго проекта положите исходный файл Stata по пути из [инструкции](03-karlan-zinman/README.md) и выполните:
+
+```bash
+python -m jupyter nbconvert --to notebook --execute 03-karlan-zinman/rates.ipynb --inplace
+```
+
+Оба ноутбука содержат сохранённые результаты. Проекты используют независимые выборки.
