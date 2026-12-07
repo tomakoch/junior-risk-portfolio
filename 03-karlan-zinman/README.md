@@ -20,6 +20,3 @@ python -m jupyter nbconvert --to notebook --execute 03-karlan-zinman/rates.ipynb
 
 Данные получены из предоставленного архива *Credit Elasticities – Dataverse Files*. Файл `LICENSE.txt` в архиве указывает CC BY 4.0 для данных и BSD-3-Clause для кода. Схема сверена с публикацией и скриптами `do/price_extensive.do`, `do/validation.do` и `do/price_profitcomponents.do`. В портфолио используется собственный Python-анализ. Исходный файл данных исключён из Git. [Архив Harvard Dataverse](https://doi.org/10.7910/DVN/VCWHAH) · [Репликация AEA](https://doi.org/10.3886/E113240V1) · [Статья](https://doi.org/10.1257/aer.98.3.1040)
 
-## Строка для резюме
-
-- Проанализировала данные полевого эксперимента Karlan & Zinman по кредитным ставкам: на 53,2 тыс. предложений оценила, что повышение месячной ставки на 1 п. п. снижало конверсию в заявку на 0,27 п. п. (95% ДИ −0,35…−0,18).
